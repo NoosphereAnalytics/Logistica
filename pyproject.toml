@@ -1,0 +1,88 @@
+[project]
+name = "logistica"
+version = "0.1.0"
+description = "Data pipeline with domain-driven entities, scraping, processing, and persistence."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+    "altair",
+    "alembic",
+    "aiofiles",
+    "aiohttp",
+    "beautifulsoup4",
+    "chromadb",
+    "docling",
+    "fastapi",
+    "folium",
+    "geopandas",
+    "huggingface-hub",
+    "ipdb",
+    "ipython",
+    "langchain",
+    "langchain-core",
+    "langchain-ollama",
+    "langchain-openai",
+    "langchain-text-splitters",
+    "numpy",
+    "ollama",
+    "openai",
+    "pandas",
+    "passlib",
+    "pdfminer.six",
+    "pydantic",
+    "pydantic-settings",
+    "PyPDF2",
+    "PyYAML",
+    "python-dateutil",
+    "python-jose",
+    "requests",
+    "selenium",
+    "sentence-transformers",
+    "SQLAlchemy",
+    "streamlit",
+    "streamlit-cookies-manager",
+    "typer[all]",
+  "typing_extensions",
+  "uvicorn",
+  "webdriver-manager",
+  "python-dotenv",
+    "opentelemetry-api",
+    "opentelemetry-exporter-otlp-proto-common",
+    "opentelemetry-exporter-otlp-proto-grpc",
+    "opentelemetry-exporter-otlp-proto-http",
+    "opentelemetry-instrumentation",
+    "opentelemetry-instrumentation-asgi",
+    "opentelemetry-instrumentation-fastapi",
+    "opentelemetry-proto",
+    "opentelemetry-sdk",
+    "opentelemetry-semantic-conventions",
+    "opentelemetry-util-http",
+    "prefect",
+    "prefect-docker",
+    "gdown",
+    "dvc",
+]
+
+[project.scripts]
+logistica = "logistica.__main__:main"
+
+[project.entry-points."logistica.plugins"]
+us_county = "logistica.domains.us_county.entity_type:register"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Conventional layout: packages discovered from project root
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["logistica*"]
+
+[tool.uv]
+# Keep .venv in-project for convenience
+package = true
+index-url = "https://pypi.org/simple"
+dev-dependencies = []
